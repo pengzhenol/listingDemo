@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Listing</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- 顶部导航栏 -->
+    <nav class="top-navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h2>Listing</h2>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="#listing-products" class="nav-link active" data-page="listing-products">
+                        <i class="fas fa-box"></i>
+                        Listing Products
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#notification" class="nav-link" data-page="notification">
+                        <i class="fas fa-bell"></i>
+                        Notification
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#media-manager" class="nav-link" data-page="media-manager">
+                        <i class="fas fa-images"></i>
+                        Media Manager
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#work-order" class="nav-link" data-page="work-order">
+                        <i class="fas fa-clipboard-list"></i>
+                        Work Order
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- 主要内容区域 -->
+    <main class="main-content">
+        <!-- Listing Products 页面 -->
+        <div id="listing-products-page" class="page active">
+            <div class="page-header">
+                <h1>Listing Products</h1>
+                <button class="btn btn-primary" id="create-product-btn">
+                    <i class="fas fa-plus"></i>
+                    创建产品
+                </button>
+            </div>
+
+            <!-- 搜索区域 -->
+            <div class="search-section">
+                <div class="search-form">
+                    <div class="form-group">
+                        <select id="search-field" class="form-control">
+                            <option value="">选择搜索字段</option>
+                            <option value="vendorSku">VENDOR SKU</option>
+                            <option value="asin">ASIN</option>
+                            <option value="name">NAME</option>
+                            <option value="vendorCode">VENDOR CODE</option>
+                            <option value="productType">Product Type</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" id="search-value" class="form-control" placeholder="输入搜索值">
+                    </div>
+                    <button type="button" id="search-btn" class="btn btn-secondary">
+                        <i class="fas fa-search"></i>
+                        搜索
+                    </button>
+                    <button type="button" id="reset-search-btn" class="btn btn-outline">
+                        <i class="fas fa-undo"></i>
+                        重置
+                    </button>
+                </div>
+            </div>
+
+            <!-- 产品列表表格 -->
+            <div class="table-container">
+                <table id="products-table" class="data-table">
+                    <thead>
+                        <tr>
+                            <th>VENDOR SKU</th>
+                            <th>ASIN</th>
+                            <th>NAME</th>
+                            <th>VENDOR CODE</th>
+                            <th>Product Type</th>
+                            <th>OPERATION</th>
+                        </tr>
+                    </thead>
+                    <tbody id="products-tbody">
+                        <!-- 数据将通过JavaScript填充 -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Notification 页面 -->
+        <div id="notification-page" class="page">
+            <div class="page-header">
+                <h1>Notifications</h1>
+            </div>
+
+            <!-- 搜索区域 -->
+            <div class="search-section">
+                <div class="search-form">
+                    <div class="form-group">
+                        <select id="notification-search-field" class="form-control">
+                            <option value="">选择搜索字段</option>
+                            <option value="sku">SKU</option>
+                            <option value="sellerId">SELLER ID</option>
+                            <option value="notificationType">NOTIFICATION TYPE</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" id="notification-search-value" class="form-control" placeholder="输入搜索值">
+                    </div>
+                    <button type="button" id="notification-search-btn" class="btn btn-secondary">
+                        <i class="fas fa-search"></i>
+                        搜索
+                    </button>
+                    <button type="button" id="notification-reset-search-btn" class="btn btn-outline">
+                        <i class="fas fa-undo"></i>
+                        重置
+                    </button>
+                </div>
+            </div>
+
+            <!-- 通知列表表格 -->
+            <div class="table-container">
+                <table id="notifications-table" class="data-table">
+                    <thead>
+                        <tr>
+                            <th>SKU</th>
+                            <th>SELLER ID</th>
+                            <th>NAME</th>
+                            <th>NOTIFICATION TYPE</th>
+                            <th>EVENT TIME</th>
+                            <th>PAYLOAD</th>
+                        </tr>
+                    </thead>
+                    <tbody id="notifications-tbody">
+                        <!-- 数据将通过JavaScript填充 -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Media Manager 页面 -->
+        <div id="media-manager-page" class="page empty-page">
+            <div class="empty-content">
+                <i class="fas fa-images"></i>
+                <h2>Media Manager</h2>
+                <p>此页面效果请参考生产环境的相同菜单下的链接。</p>
+            </div>
+        </div>
+
+        <!-- Work Order 页面 -->
+        <div id="work-order-page" class="page">
+            <div class="page-header">
+                <h1>Work Orders</h1>
+                <button class="btn btn-primary" id="create-work-order-btn">
+                    <i class="fas fa-plus"></i>
+                    Create Work Order
+                </button>
+            </div>
+
+            <!-- 筛选和搜索区域 -->
+            <div class="search-section">
+                <div class="search-form">
+                    <div class="form-group">
+                        <select id="work-order-status-filter" class="form-control">
+                            <option value="">All Status</option>
+                            <option value="Draft">Draft</option>
+                            <option value="Pending">Pending</option>
+                            <option value="Closed">Closed</option>
+                            <option value="Cancelled">Cancelled</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" id="work-order-search-title" class="form-control" placeholder="Search by title">
+                    </div>
+                    <button type="button" id="work-order-search-btn" class="btn btn-secondary">
+                        <i class="fas fa-search"></i>
+                        Search
+                    </button>
+                    <button type="button" id="work-order-reset-btn" class="btn btn-outline">
+                        <i class="fas fa-undo"></i>
+                        Reset
+                    </button>
+                </div>
+            </div>
+
+            <!-- Work Order 列表表格 -->
+            <div class="table-container">
+                <table id="work-orders-table" class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Title</th>
+                            <th>Status</th>
+                            <th>Created At</th>
+                            <th>Created By</th>
+                            <th>Closed By</th>
+                            <th>Updated At</th>
+                            <th>OPERATION</th>
+                        </tr>
+                    </thead>
+                    <tbody id="work-orders-tbody">
+                        <!-- 数据将通过JavaScript填充 -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Work Order Preview页面 -->
+        <div id="preview-work-order-page" class="page">
+            <div class="page-header">
+                <h1>Work Order Preview</h1>
+                <div class="header-actions" id="preview-header-actions">
+                    <button class="btn btn-outline" id="back-to-list-btn">
+                        <i class="fas fa-arrow-left"></i>
+                        Back to List
+                    </button>
+                    <!-- 动态操作按钮将在这里插入 -->
+                </div>
+            </div>
+
+            <!-- Title 字段 - 只读 -->
+            <div class="form-section">
+                <div class="form-group">
+                    <label for="preview-work-order-title">Title</label>
+                    <input type="text" id="preview-work-order-title" class="form-control" readonly>
+                </div>
+            </div>
+
+            <!-- 双Panel布局 - 只读版本 -->
+            <div class="dual-panel-container">
+                <!-- 左侧产品选择Panel -->
+                <div class="left-panel">
+                    <div class="panel-header">
+                        <h3>Select Products</h3>
+                    </div>
+
+                    <!-- 产品搜索和筛选 -->
+                    <div class="panel-search">
+                        <div class="search-row">
+                            <input type="text" id="preview-product-asin-sku-search" class="form-control" placeholder="Search Asin/sku">
+                            <select id="preview-vendor-code-filter" class="form-control">
+                                <option value="">All Vendor Code</option>
+                                <option value="VC001">VC001</option>
+                                <option value="VC002">VC002</option>
+                                <option value="VC003">VC003</option>
+                                <option value="VC004">VC004</option>
+                                <option value="VC005">VC005</option>
+                                <option value="VC006">VC006</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- 产品表格 -->
+                    <div class="panel-table-container">
+                        <table id="preview-products-selection-table" class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>SKU</th>
+                                    <th>ASIN</th>
+                                    <th>NAME</th>
+                                    <th>Vendor Code</th>
+                                </tr>
+                            </thead>
+                            <tbody id="preview-products-selection-tbody">
+                                <!-- 数据将通过JavaScript填充 -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- 分页 -->
+                    <div class="pagination-container">
+                        <button id="preview-prev-page-btn" class="btn btn-outline btn-sm">
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+                        <span class="page-info" id="preview-page-info">Page 1 of 1</span>
+                        <button id="preview-next-page-btn" class="btn btn-outline btn-sm">
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 右侧媒体预览Panel -->
+                <div class="right-panel">
+                    <div class="panel-header">
+                        <h3>Media Content</h3>
+                        <div class="asin-display" id="preview-asin-display" style="display: none;">
+                            ASIN: <span id="preview-selected-asin">-</span>
+                        </div>
+                    </div>
+
+                    <div class="product-details-container" id="preview-product-details-container">
+                        <!-- Tab 切换 - 只读版本 -->
+                        <div class="tab-container" id="preview-media-tabs" style="display: none;">
+                            <div class="tab-header">
+                                <button class="tab-btn active" data-tab="preview-images">
+                                    <i class="fas fa-images"></i>
+                                    Images
+                                </button>
+                                <button class="tab-btn" data-tab="preview-videos">
+                                    <i class="fas fa-video"></i>
+                                    Videos
+                                </button>
+                            </div>
+
+                            <!-- Images Tab - 预览模式 -->
+                            <div class="tab-content active" id="preview-images-tab">
+                                <div class="image-preview-grid" id="preview-image-grid">
+                                    <div class="image-preview-box">
+                                        <div class="image-status" data-position="FRNT">
+                                            <div class="status-icon">
+                                                <i class="fas fa-times"></i>
+                                            </div>
+                                            <label>FRNT</label>
+                                        </div>
+                                    </div>
+                                    <div class="image-preview-box">
+                                        <div class="image-status" data-position="SIDE">
+                                            <div class="status-icon">
+                                                <i class="fas fa-times"></i>
+                                            </div>
+                                            <label>SIDE</label>
+                                        </div>
+                                    </div>
+                                    <div class="image-preview-box">
+                                        <div class="image-status" data-position="BACK">
+                                            <div class="status-icon">
+                                                <i class="fas fa-times"></i>
+                                            </div>
+                                            <label>BACK</label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Videos Tab - 预览模式 -->
+                            <div class="tab-content" id="preview-videos-tab">
+                                <div class="video-preview-container">
+                                    <div class="video-status-display" id="preview-video-status">
+                                        <div class="status-icon">
+                                            <i class="fas fa-times"></i>
+                                        </div>
+                                        <p>No video uploaded</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="no-selection">
+                            <i class="fas fa-mouse-pointer"></i>
+                            <p>Work order details will be displayed here</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Work Order 创建页面 -->
+        <div id="create-work-order-page" class="page">
+            <div class="page-header">
+                <h1>Create Work Order</h1>
+                <div class="header-actions">
+                    <button class="btn btn-outline" id="cancel-work-order-btn">
+                        <i class="fas fa-times"></i>
+                        Cancel
+                    </button>
+                    <button class="btn btn-primary" id="save-work-order-btn">
+                        <i class="fas fa-save"></i>
+                        Save as Draft
+                    </button>
+                    <button class="btn btn-success" id="submit-work-order-btn">
+                        <i class="fas fa-paper-plane"></i>
+                        Submit
+                    </button>
+                </div>
+            </div>
+
+            <!-- Title 字段 -->
+            <div class="form-section">
+                <div class="form-group">
+                    <label for="work-order-title">Title</label>
+                    <input type="text" id="work-order-title" class="form-control" placeholder="Enter work order title" required>
+                </div>
+            </div>
+
+            <!-- 双Panel布局 -->
+            <div class="dual-panel-container">
+                <!-- 左侧产品选择Panel -->
+                <div class="left-panel">
+                    <div class="panel-header">
+                        <h3>Select Products</h3>
+                    </div>
+
+                    <!-- 产品搜索和筛选 -->
+                    <div class="panel-search">
+                        <div class="search-row">
+                            <input type="text" id="product-asin-sku-search" class="form-control" placeholder="Search Asin/sku">
+                            <select id="vendor-code-filter" class="form-control">
+                                <option value="">All Vendor Code</option>
+                                <option value="VC001">VC001</option>
+                                <option value="VC002">VC002</option>
+                                <option value="VC003">VC003</option>
+                                <option value="VC004">VC004</option>
+                                <option value="VC005">VC005</option>
+                                <option value="VC006">VC006</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- 产品表格 -->
+                    <div class="panel-table-container">
+                        <table id="products-selection-table" class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>SKU</th>
+                                    <th>ASIN</th>
+                                    <th>NAME</th>
+                                    <th>Vendor Code</th>
+                                </tr>
+                            </thead>
+                            <tbody id="products-selection-tbody">
+                                <!-- 数据将通过JavaScript填充 -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- 分页 -->
+                    <div class="pagination-container">
+                        <button id="prev-page-btn" class="btn btn-outline btn-sm">
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+                        <span class="page-info" id="page-info">Page 1 of 1</span>
+                        <button id="next-page-btn" class="btn btn-outline btn-sm">
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 右侧产品详情Panel -->
+                <div class="right-panel">
+                    <div class="panel-header">
+                        <h3>Product Details</h3>
+                        <div class="asin-display" id="asin-display" style="display: none;">
+                            ASIN: <span id="selected-asin">-</span>
+                        </div>
+                    </div>
+
+                    <div class="product-details-container" id="product-details-container">
+                        <!-- Tab 切换 - 位于右侧Panel内容区域左上角 -->
+                        <div class="tab-container" id="media-tabs" style="display: none;">
+                            <div class="tab-header">
+                                <button class="tab-btn active" data-tab="images">
+                                    <i class="fas fa-images"></i>
+                                    Images
+                                </button>
+                                <button class="tab-btn" data-tab="videos">
+                                    <i class="fas fa-video"></i>
+                                    Videos
+                                </button>
+                            </div>
+
+                            <!-- Images Tab -->
+                            <div class="tab-content active" id="images-tab">
+                                <div class="image-upload-grid">
+                                    <div class="image-upload-box">
+                                        <div class="upload-placeholder">
+                                            <i class="fas fa-cloud-upload-alt"></i>
+                                            <p>Upload Image</p>
+                                            <small>JPG, PNG, WEBP</small>
+                                        </div>
+                                        <label>FRNT</label>
+                                        <input type="file" accept=".jpg,.jpeg,.png,.webp" style="display: none;">
+                                    </div>
+                                    <div class="image-upload-box">
+                                        <div class="upload-placeholder">
+                                            <i class="fas fa-cloud-upload-alt"></i>
+                                            <p>Upload Image</p>
+                                            <small>JPG, PNG, WEBP</small>
+                                        </div>
+                                        <label>SIDE</label>
+                                        <input type="file" accept=".jpg,.jpeg,.png,.webp" style="display: none;">
+                                    </div>
+                                    <div class="image-upload-box">
+                                        <div class="upload-placeholder">
+                                            <i class="fas fa-cloud-upload-alt"></i>
+                                            <p>Upload Image</p>
+                                            <small>JPG, PNG, WEBP</small>
+                                        </div>
+                                        <label>BACK</label>
+                                        <input type="file" accept=".jpg,.jpeg,.png,.webp" style="display: none;">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Videos Tab -->
+                            <div class="tab-content" id="videos-tab">
+                                <div class="video-form-container">
+                                    <!-- 左侧：视频上传区域 -->
+                                    <div class="video-upload-section">
+                                        <!-- 已上传视频预览区域 -->
+                                        <div class="uploaded-video-preview" id="uploaded-video-preview" style="display: none;">
+                                            <div class="video-preview-card">
+                                                <div class="video-thumbnail">
+                                                    <div class="video-duration">1:45</div>
+                                                </div>
+                                                <div class="video-info">
+                                                    <div class="video-status">
+                                                        <i class="fas fa-check-circle"></i>
+                                                        <span class="video-title">Product Demo Video</span>
+                                                    </div>
+                                                    <div class="video-actions">
+                                                        <button type="button" class="btn-icon">
+                                                            <i class="fas fa-edit"></i>
+                                                        </button>
+                                                        <button type="button" class="btn-icon">
+                                                            <i class="fas fa-trash"></i>
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- 上传视频区域 -->
+                                        <div class="video-upload-area">
+                                            <h4>Upload video</h4>
+                                            <div class="upload-dropzone">
+                                                <div class="upload-icon">
+                                                    <i class="fas fa-upload"></i>
+                                                </div>
+                                                <p class="upload-text">Select video to upload</p>
+                                                <p class="upload-subtext">(or drag and drop)</p>
+                                                <button type="button" class="btn btn-secondary upload-btn">Upload video</button>
+                                                <input type="file" accept=".mp4,.avi,.mov" style="display: none;">
+                                            </div>
+                                            <div class="video-requirements">
+                                                <p class="requirements-title">Video requirements</p>
+                                                <ul class="requirements-list">
+                                                    <li>Maximum file size: 500MB</li>
+                                                    <li>Supported formats: MP4, AVI, MOV</li>
+                                                    <li>Recommended resolution: 1920x1080</li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- 右侧：视频详情表单 -->
+                                    <div class="video-details-section">
+                                        <!-- Title -->
+                                        <div class="form-group">
+                                            <label for="video-title">Title <span class="required">*</span></label>
+                                            <input type="text" id="video-title" class="form-control" placeholder="What should your customers know about this video?">
+                                            <small class="form-hint">Less than 60 characters is recommended</small>
+                                        </div>
+
+                                        <!-- Video type -->
+                                        <div class="form-group">
+                                            <label>Video type</label>
+                                            <div class="video-type-options">
+                                                <div class="type-option-row">
+                                                    <label class="type-option">
+                                                        <input type="radio" name="video-type" value="product-overview" checked>
+                                                        <span>Product overview</span>
+                                                    </label>
+                                                    <label class="type-option">
+                                                        <input type="radio" name="video-type" value="unboxing">
+                                                        <span>Unboxing</span>
+                                                    </label>
+                                                    <label class="type-option">
+                                                        <input type="radio" name="video-type" value="how-to">
+                                                        <span>How to</span>
+                                                    </label>
+                                                </div>
+                                                <div class="type-option-row">
+                                                    <label class="type-option">
+                                                        <input type="radio" name="video-type" value="setup">
+                                                        <span>Setup</span>
+                                                    </label>
+                                                    <label class="type-option">
+                                                        <input type="radio" name="video-type" value="brand-story">
+                                                        <span>Brand story</span>
+                                                    </label>
+                                                    <label class="type-option">
+                                                        <input type="radio" name="video-type" value="other">
+                                                        <span>Other</span>
+                                                    </label>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- Brand association -->
+                                        <div class="form-group">
+                                            <label for="brand-association">Brand association</label>
+                                            <select id="brand-association" class="form-control">
+                                                <option value="">Select brand</option>
+                                                <option value="techsound-pro">TechSound Pro</option>
+                                                <option value="premium-audio">Premium Audio</option>
+                                                <option value="smart-home">Smart Home</option>
+                                            </select>
+                                        </div>
+
+                                        <!-- Language -->
+                                        <div class="form-group">
+                                            <label for="video-language">Language of video <span class="required">*</span></label>
+                                            <select id="video-language" class="form-control">
+                                                <option value="">Select language</option>
+                                                <option value="en">English</option>
+                                                <option value="zh">Chinese</option>
+                                                <option value="es">Spanish</option>
+                                                <option value="fr">French</option>
+                                            </select>
+                                        </div>
+
+                                        <!-- Thumbnail -->
+                                        <div class="form-group">
+                                            <label>Thumbnail <span class="required">*</span></label>
+                                            <div class="thumbnail-upload">
+                                                <div class="thumbnail-placeholder">
+                                                    <i class="fas fa-camera"></i>
+                                                    <p>Upload thumbnail</p>
+                                                </div>
+                                                <input type="file" accept=".jpg,.jpeg,.png" style="display: none;">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="no-selection">
+                            <i class="fas fa-mouse-pointer"></i>
+                            <p>Select a product from the left panel to view details</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Listing 详情模态框 -->
+    <div id="listing-detail-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Listing 详情</h2>
+                <button class="modal-close" id="listing-detail-close">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="listing-details" id="listing-details">
+                    <!-- 详情内容将通过JavaScript填充 -->
+                </div>
+                <div class="listing-info-section">
+                    <h3>Listing Info</h3>
+                    <button class="btn btn-primary" id="retrieve-listing-btn">
+                        <i class="fas fa-cloud-download-alt"></i>
+                        Retrieve Listing
+                    </button>
+                    <div id="listing-form" class="listing-form" style="display: none;">
+                        <!-- Listing表单将通过JavaScript填充 -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 创建产品模态框 -->
+    <div id="create-product-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>创建产品</h2>
+                <button class="modal-close" id="create-product-close">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="create-product-form" class="product-form">
+                    <div class="form-group">
+                        <label for="new-vendor-sku">VENDOR SKU</label>
+                        <input type="text" id="new-vendor-sku" name="vendorSku" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="new-asin">ASIN</label>
+                        <input type="text" id="new-asin" name="asin" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="new-name">NAME</label>
+                        <input type="text" id="new-name" name="name" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="new-vendor-code">VENDOR CODE</label>
+                        <input type="text" id="new-vendor-code" name="vendorCode" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="new-product-type">Product Type</label>
+                        <select id="new-product-type" name="productType" class="form-control" required>
+                            <option value="">选择产品类型</option>
+                            <option value="Electronics">Electronics</option>
+                            <option value="Clothing">Clothing</option>
+                            <option value="Books">Books</option>
+                            <option value="Home">Home</option>
+                            <option value="Sports">Sports</option>
+                        </select>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-outline" id="cancel-create-btn">取消</button>
+                        <button type="submit" class="btn btn-primary">创建</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cancel Work Order 模态框 -->
+    <div id="cancel-work-order-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Cancel Work Order</h2>
+                <button class="modal-close" id="cancel-modal-close">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="cancel-reason">Cancel Reason</label>
+                    <textarea id="cancel-reason" class="form-control" rows="4" placeholder="Please enter the reason for canceling this work order..." required></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-outline" id="cancel-modal-cancel">Cancel</button>
+                    <button type="button" class="btn btn-danger" id="confirm-cancel-btn">Confirm Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="js/main.js"></script>
+</body>
+</html>
